@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Pattern Scanner — config.toml
+# Copy this file to /home/chris/data/config.toml and fill in your values.
+# This file lives OUTSIDE the code directory so it survives code updates.
+# ─────────────────────────────────────────────────────────────────────────────
+
+[telegram]
+bot_token = "YOUR_BOT_TOKEN"
+chat_id   = "YOUR_CHAT_ID"
+
+[bybit]
+testnet = false
+# api_key    = ""   # not needed for public market data
+# api_secret = ""   # add if you want private endpoints later
+
+[scanner]
+interval_minutes = 5      # how often to scan
+candle_tf        = "15"   # candle timeframe in minutes
+candle_lookback  = 80     # candles to fetch per symbol
+cooldown_minutes = 60     # min time between alerts for same symbol
+
+[filters]
+min_rr_tp1 = 1.0   # minimum R:R for TP1 — alerts below this are skipped
+min_rr_tp2 = 1.5   # minimum R:R for TP2 — used for quality flag in DB
+
+[data]
+# Path to the data directory — database and logs will be stored here
+dir = "/home/chris/data"
